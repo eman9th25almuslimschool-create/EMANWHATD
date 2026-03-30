@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>گپ شپ — اردو چیٹ</title>
+
+  <!-- گوگل فونٹس -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- اسٹائل شیٹ -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =============================================
+       داخلہ اسکرین (AUTH)
+       ============================================= -->
+  <div id="auth-screen">
+    <div class="auth-bg-pattern"></div>
+
+    <div class="auth-card">
+
+      <!-- لوگو -->
+      <div class="auth-logo">
+        <div class="auth-logo-ring">
+          <div class="auth-logo-emoji">💬</div>
+        </div>
+        <h1>گپ شپ</h1>
+        <p>اردو چیٹ پلیٹ فارم — رئیل ٹائم پیغام رسانی</p>
+      </div>
+
+      <!-- ٹیبز -->
+      <div class="auth-tabs">
+        <button class="auth-tab faail" onclick="tabBadlo('login')">داخلہ</button>
+        <button class="auth-tab"       onclick="tabBadlo('signup')">نیا کھاتہ</button>
+      </div>
+
+      <!-- خامی پیغام -->
+      <div id="auth-ghalti" class="auth-ghalti"></div>
+
+      <!-- داخلہ فارم -->
+      <div id="login-form" class="auth-form">
+        <div class="input-group">
+          <label>صارف نام</label>
+          <div class="input-wrap">
+            <span class="input-icon">👤</span>
+            <input type="text"     id="login-user" placeholder="اپنا صارف نام لکھیں..." />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>پاس ورڈ</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="login-pass" placeholder="پاس ورڈ لکھیں..." />
+          </div>
+        </div>
+        <button class="btn-dakhil" onclick="loginKaro()">← داخل ہوں</button>
+        <div class="demo-note">
+          آزمائشی کھاتے: <strong>ali / 1234</strong> یا <strong>sara / 1234</strong>
+        </div>
+      </div>
+
+      <!-- نیا کھاتہ فارم -->
+      <div id="signup-form" class="auth-form" style="display:none">
+        <div class="input-group">
+          <label>آپ کا نام</label>
+          <div class="input-wrap">
+            <span class="input-icon">✍️</span>
+            <input type="text"     id="signup-naam" placeholder="پورا نام لکھیں..." />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>صارف نام</label>
+          <div class="input-wrap">
+            <span class="input-icon">@</span>
+            <input type="text"     id="signup-user" placeholder="منفرد صارف نام..." />
+          </div>
+        </div>
+        <div class="input-group">
+          <label>پاس ورڈ</label>
+          <div class="input-wrap">
+            <span class="input-icon">🔑</span>
+            <input type="password" id="signup-pass" placeholder="مضبوط پاس ورڈ..." />
+          </div>
+        </div>
+        <div class="avatar-section">
+          <label>اپنا نشان چنیں</label>
+          <div class="avatar-grid" id="avatar-grid">
+            <div class="avatar-btn muntakhab" data-emoji="😊" onclick="avatarChuno(this)">😊</div>
+            <div class="avatar-btn"           data-emoji="🦁" onclick="avatarChuno(this)">🦁</div>
+            <div class="avatar-btn"           data-emoji="🐼" onclick="avatarChuno(this)">🐼</div>
+            <div class="avatar-btn"           data-emoji="🦊" onclick="avatarChuno(this)">🦊</div>
+            <div class="avatar-btn"           data-emoji="🐯" onclick="avatarChuno(this)">🐯</div>
+            <div class="avatar-btn"           data-emoji="🦋" onclick="avatarChuno(this)">🦋</div>
+            <div class="avatar-btn"           data-emoji="🌟" onclick="avatarChuno(this)">🌟</div>
+            <div class="avatar-btn"           data-emoji="🎭" onclick="avatarChuno(this)">🎭</div>
+            <div class="avatar-btn"           data-emoji="🦅" onclick="avatarChuno(this)">🦅</div>
+            <div class="avatar-btn"           data-emoji="🌹" onclick="avatarChuno(this)">🌹</div>
+          </div>
+        </div>
+        <button class="btn-dakhil" onclick="signupKaro()">← کھاتہ بنائیں</button>
+      </div>
+
+    </div><!-- /.auth-card -->
+  </div><!-- /#auth-screen -->
+
+
+  <!-- =============================================
+       مرکزی ایپ (APP)
+       ============================================= -->
+  <div id="app">
+    <div class="app-wrap">
+
+      <!-- =============================================
+           سائیڈ بار (SIDEBAR)
+           ============================================= -->
+      <div class="sidebar" id="sidebar">
+
+        <!-- ہیڈر -->
+        <div class="sidebar-header">
+          <div class="apna-profile" onclick="profileMenuToggle()">
+            <div class="avatar" id="apna-avatar">
+              😊
+              <div class="online-nishaan"></div>
+            </div>
+            <span class="apna-naam" id="apna-naam">صارف</span>
+          </div>
+          <div class="header-btns">
+            <button class="icon-btn" onclick="nayChatModal()" title="نئی گفتگو">✏️</button>
+            <button class="icon-btn" title="مزید">⋮</button>
+          </div>
+          <div class="connection-bar"></div>
+        </div>
+
+        <!-- پروفائل ڈراپ ڈاؤن -->
+        <div class="profile-menu" id="profile-menu">
+          <div class="profile-item">👤 میری پروفائل</div>
+          <div class="profile-item">🔔 اطلاعات</div>
+          <div class="profile-item">⭐ پسندیدہ پیغامات</div>
+          <div class="profile-item">🌙 تاریک طریقہ</div>
+          <div class="profile-item danger" onclick="logoutKaro()">🚪 باہر نکلیں</div>
+        </div>
+
+        <!-- تلاش -->
+        <div class="talash-box">
+          <div class="talash-wrap">
+            <input
+              type="text"
+              class="talash-input"
+              placeholder="گفتگو یا رابطے تلاش کریں..."
+              oninput="chatFilter(this.value)"
+            />
+            <span style="color:var(--text-sewum); font-size:16px">🔍</span>
+          </div>
+        </div>
+
+        <!-- ٹیبز -->
+        <div class="sidebar-tabs">
+          <button class="sidebar-tab faail" onclick="tabChango('chats', this)">گفتگو</button>
+          <button class="sidebar-tab"       onclick="tabChango('contacts', this)">رابطے</button>
+          <button class="sidebar-tab"       onclick="tabChango('groups', this)">گروپس</button>
+        </div>
+
+        <!-- گفتگو فہرست -->
+        <div class="chat-list" id="chat-list"></div>
+
+      </div><!-- /.sidebar -->
+
+
+      <!-- =============================================
+           مرکزی چیٹ (CHAT MAIN)
+           ============================================= -->
+      <div class="chat-main">
+
+        <!-- خوش آمدید اسکرین -->
+        <div id="khush-amdeed">
+          <div class="welcome-anim">
+            <div class="welcome-ring"></div>
+            <div class="welcome-ring"></div>
+            <div class="welcome-ring"></div>
+            <div class="welcome-main-icon">💬</div>
+          </div>
+          <div class="welcome-title">گپ شپ میں خوش آمدید</div>
+          <div class="welcome-sub">
+            کوئی گفتگو منتخب کریں یا نئی شروع کریں<br>
+            اپنے دوستوں سے جڑیں اور باتیں کریں
+          </div>
+          <div class="welcome-features">
+            <div class="welcome-feature">🔒 محفوظ پیغامات</div>
+            <div class="welcome-feature">⚡ فوری ترسیل</div>
+            <div class="welcome-feature">🤖 ذہین معاون</div>
+            <div class="welcome-feature">📱 ہر جگہ</div>
+          </div>
+        </div>
+
+        <!-- چیٹ ونڈو -->
+        <div id="chat-window">
+
+          <!-- چیٹ ہیڈر -->
+          <div class="chat-header">
+            <button id="wapas-btn" class="icon-btn" onclick="mobileChatBand()">→</button>
+            <div class="avatar" id="chat-avatar">😊</div>
+            <div class="chat-header-malumat">
+              <div class="chat-header-naam" id="chat-naam">رابطہ</div>
+              <div class="chat-header-halat" id="chat-halat">
+                <span>🟢</span> آن لائن
+              </div>
+            </div>
+            <div class="chat-header-btns">
+              <button class="icon-btn">📞</button>
+              <button class="icon-btn">📹</button>
+              <button class="icon-btn">🔍</button>
+              <button class="icon-btn">⋮</button>
+            </div>
+          </div>
+
+          <!-- پیغامات -->
+          <div class="paigham-container" id="paigham-container"></div>
+
+          <!-- ٹائپنگ اشارہ -->
+          <div class="typing-indicator" id="typing-indicator">
+            <div class="typing-bubbles">
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+              <div class="typing-dot"></div>
+            </div>
+            <span id="typing-naam" style="font-size:13px; color:var(--text-doum)">لکھ رہا ہے...</span>
+          </div>
+
+          <!-- Emoji Picker -->
+          <div class="emoji-picker" id="emoji-picker"></div>
+
+          <!-- پیغام لکھنے کا علاقہ -->
+          <div class="input-area">
+            <button class="emoji-btn-main" onclick="emojiToggle()">😊</button>
+            <div class="input-maidan">
+              <textarea
+                class="paigham-input"
+                id="paigham-input"
+                placeholder="پیغام لکھیں..."
+                rows="1"
+                onkeydown="inputKeydown(event)"
+                oninput="autoResize(this)"
+              ></textarea>
+            </div>
+            <button class="bhejo-btn" onclick="paighamBhejo()">⟵</button>
+          </div>
+
+        </div><!-- /#chat-window -->
+
+      </div><!-- /.chat-main -->
+
+    </div><!-- /.app-wrap -->
+  </div><!-- /#app -->
+
+
+  <!-- =============================================
+       نئی گفتگو ماڈل
+       ============================================= -->
+  <div class="modal-overlay" id="nay-chat-modal">
+    <div class="modal">
+      <div class="modal-title">✏️ نئی گفتگو شروع کریں</div>
+      <div class="users-fehrist" id="users-fehrist"></div>
+      <div class="modal-btns">
+        <button class="btn-radd"  onclick="modalBand()">رد کریں</button>
+        <button class="btn-shuru" onclick="chatShuru()">گفتگو شروع کریں</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- =============================================
+       اطلاعات (NOTIFICATIONS)
+       ============================================= -->
+  <div class="notif-container" id="notif-container"></div>
+
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+
+</body>
+</html>
